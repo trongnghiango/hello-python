@@ -1,0 +1,16 @@
+#Byte-compiled / optimized / DLL files
+pycache/
+*.pyc
+
+#Virtual Environments
+.venv
+venv/
+env/
+
+#VS Code specific
+.vscode/
+
+#Build artifacts
+build/
+dist/
+*.egg-info/

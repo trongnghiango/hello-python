@@ -1,0 +1,29 @@
+{
+  "name": "Python 3 & UV Project",
+  // Chỉ định cách xây dựng môi trường, trong trường hợp này là từ một Dockerfile.
+  "build": {
+    "dockerfile": "Dockerfile",
+    // Đặt build context là thư mục gốc của dự án (để Dockerfile có thể thấy requirements.txt)
+    "context": ".."
+  },
+
+  // Các tùy chỉnh dành riêng cho VS Code sau khi kết nối vào container
+  "customizations": {
+    "vscode": {
+      // Các extension cần được tự động cài đặt vào môi trường dev container
+      "extensions": [
+        "ms-python.python", // Extension chính thức cho Python
+        "ms-python.black-formatter" // Tự động format code với Black
+      ],
+      // Cấu hình cho VS Code
+      "settings": {
+        // Chỉ định đường dẫn tới trình thông dịch Python trong container
+        "python.defaultInterpreterPath": "/usr/local/bin/python"
+      }
+    }
+  },
+
+  // Lệnh sẽ được chạy một lần duy nhất sau khi container được tạo
+  // Ở đây chúng ta dùng uv để cài đặt các gói từ requirements.txt
+  "postCreateCommand": "uv pip install -r requirements.txt --system"
+}
